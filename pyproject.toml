@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fes2xyz"
+version = "0.1.0"
+description = "From free-energy surfaces to atomic structures: FES minima/saddle/pathway analysis and trajectory structure extraction for metadynamics / MLIP-MD."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Brandon Meza Gonzalez" }]
+keywords = ["metadynamics", "free-energy surface", "minimum energy pathway",
+            "transition state", "molecular dynamics", "PLUMED", "MEPSAnd"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.25",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "matplotlib>=3.7",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Repository = "https://github.com/brandon-meza/fes2xyz"
+Issues = "https://github.com/brandon-meza/fes2xyz/issues"
+
+# NOTE: fes2xyz wraps MEPSAnd-v1.7/MEPSAnd.py (GPL-3.0). Because it imports GPL code,
+# fes2xyz is distributed under GPL-3.0-or-later. Cite:
+#   Marcos-Alcalde, Lopez-Vinas & Gomez-Puertas (2020) Bioinformatics 36:956-958 (MEPSAnd)
+#   Marcos-Alcalde et al. (2015) Bioinformatics 31:3853-3855 (MEPSA)
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5", "pytest>=8.0"]
+
+[project.scripts]
+fes2xyz-extract-saddles = "scripts.extract_saddles:main"
+fes2xyz-extract-pathway = "scripts.extract_pathway:main"
+fes2xyz-extract-structures = "scripts.extract_structures:main"
+
+[tool.setuptools]
+packages = ["fes2xyz", "fes2xyz.path"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

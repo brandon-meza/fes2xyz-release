@@ -1,0 +1,33 @@
+# Pathway (Stage-A) — build a reaction path through chosen waypoints.
+#   python scripts/extract_pathway.py -c config/pathway.example.yaml
+# Then feed output/pathway_records.csv to Stage B (extract_structures.py, saddles_csv: that file).
+seed: 0
+
+fes:
+  path: data/examples/fes.dat
+  cv_names: [x, y]
+  has_error_column: false
+  energy_offset: min
+  coarsen: 1
+
+network:
+  diagonals: false
+  assume_grid: true
+  periodicity: null
+
+pathway:
+  # Ordered waypoints. Each is one of:
+  #   {min_id: N}                      -> a detected minimum (see printed inventory)
+  #   {cv_point: [x, y]}               -> snaps to the NEAREST minimum
+  #   {cv_point: [x, y], snap: false}  -> an arbitrary grid point (forces the path through here)
+  waypoints:
+    - {cv_point: [-1.0, 0.0]}
+    - {cv_point: [1.0, 0.0]}
+  # waypoints_file: analysis_outputs/waypoints.yaml   # or load a picker-produced file instead
+  sigma: null                                          # optional per-CV scaling for arc length
+
+output:
+  records_csv: analysis_outputs/csv/pathway_records.csv
+  profile_csv: analysis_outputs/csv/pathway_profile.csv
+  fes_figure: analysis_outputs/figures/fes_pathway.png
+  profile_figure: analysis_outputs/figures/reaction_profile.png

@@ -1,0 +1,33 @@
+# Stage A — FES saddle / barrier / POI extraction.
+# Regenerate: python scripts/extract_saddles.py -c config/stage_a.example.yaml
+
+seed: 0
+
+fes:
+  path: data/raw/fes.dat        # PLUMED sum_hills grid: CV1 CV2 energy [error]
+  cv_names: [Q6, coordination]  # one per coordinate column
+  has_error_column: false       # true if a 4th column is a per-point error (it is split off)
+  energy_offset: min            # "min" -> shift so min energy = 0; "none"; or a float
+
+network:
+  diagonals: false              # 8-connectivity in 2-D if true
+  assume_grid: true             # infer neighbours from a regular grid
+  periodicity: null             # e.g. [360.0, 0.0] for a periodic first CV; null = none
+
+basins:
+  # Each of origin/target is ONE of: {min_id: N} | {cv_point: [..]} | {cv_box: [[lo,hi],[lo,hi]]}
+  origin: {cv_point: [0.10, 5.0]}
+  target: {cv_point: [0.45, 7.0]}
+
+paths:
+  n_alt_paths: 0                # >0 also returns alternative paths (index 1..n)
+  include_minima: false         # also emit the minima along the path
+
+extras:
+  all_barriers: true            # also list every global inter-basin barrier/saddle cluster
+  pois:                         # arbitrary CV points to snap to the nearest grid node
+    - [0.25, 6.0]
+
+output:
+  csv: analysis_outputs/csv/saddles.csv
+  figure: analysis_outputs/figures/fes_saddles.png   # 2-D only; omit/null to skip

@@ -1,0 +1,29 @@
+# Committor / TS-validation ANALYSIS of exported shot trajectories.
+#   python scripts/analyze_committor.py -c config/committor.example.yaml
+# This does NOT run MD — it classifies the *final frame* of each shot trajectory the collaborator
+# exports, and reports the committor p_B + Wilson CI + quality (+ bisection candidates).
+seed: 0
+n_atoms: 55
+ts_id: path_s1
+
+# The two basins, each given a label + a reference structure (single-frame .xyz).
+basins:
+  A: {label: min0, ref_xyz: analysis_outputs/structures_pathway/wp0_min0_rank0.xyz}
+  B: {label: min4, ref_xyz: analysis_outputs/structures_pathway/wp1_min4_rank0.xyz}
+
+# Where the exported shot trajectories live (each a multi-frame .xyz; the LAST frame is classified).
+shots:
+  glob: data/shots/*.xyz
+
+classify:
+  method: rmsd          # rmsd (Kabsch-aligned to the reference structures) — engine-independent
+  max_rmsd: null        # Å; final frames farther than this from BOTH refs -> "unclassified"
+
+# Interpolated bisection candidates between one A-committed and one B-committed shot,
+# to hand back for shooting toward the p_B ≈ 0.5 dividing structure.
+bisection_fractions: [0.25, 0.5, 0.75]
+
+output:
+  summary_csv: analysis_outputs/csv/committor_summary.csv
+  per_shot_csv: analysis_outputs/csv/committor_per_shot.csv
+  bisection_dir: analysis_outputs/structures_bisection

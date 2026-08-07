@@ -1,0 +1,25 @@
+{
+  "upload_type": "software",
+  "title": "fes2xyz: from free-energy surfaces to atomic structures",
+  "description": "A reproducible toolkit for metadynamics and MLIP-MD analysis: it locates minima, saddle points and barriers on a two-dimensional free-energy surface, builds minimum-energy pathways through chosen states, and extracts the corresponding atomic structures from the trajectory. Pathway and saddle-point detection build on MEPSAnd.",
+  "creators": [
+    {
+      "name": "Meza-González, Brandon",
+      "orcid": "0000-0003-4500-5721",
+      "affiliation": "Kyoto University"
+    }
+  ],
+  "license": "gpl-3.0-or-later",
+  "access_right": "open",
+  "version": "0.1.0",
+  "keywords": [
+    "metadynamics",
+    "free-energy surface",
+    "minimum energy pathway",
+    "transition state",
+    "molecular dynamics",
+    "PLUMED",
+    "MEPSAnd",
+    "enhanced sampling"
+  ]
+}

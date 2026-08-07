@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: >-
+  If you use fes2xyz, please cite this repository and the MEPSAnd paper it builds on.
+title: "fes2xyz: from free-energy surfaces to atomic structures"
+abstract: >-
+  A reproducible toolkit for metadynamics and MLIP-MD analysis: it locates minima, saddle points and barriers on a two-dimensional free-energy surface, builds minimum-energy pathways through chosen states, and extracts the corresponding atomic structures from the trajectory. Pathway and saddle-point detection build on MEPSAnd.
+type: software
+authors:
+  - family-names: "Meza-González"
+    given-names: "Brandon"
+    orcid: "https://orcid.org/0000-0003-4500-5721"
+    affiliation: "Kyoto University"
+version: 0.1.0
+license: GPL-3.0-or-later
+repository-code: "https://github.com/brandon-meza/fes2xyz-release"
+keywords:
+  - metadynamics
+  - free-energy surface
+  - minimum energy pathway
+  - transition state
+  - molecular dynamics
+  - PLUMED
+  - MEPSAnd
+  - enhanced sampling
+references:
+  - type: article
+    authors:
+      - family-names: "Marcos-Alcalde"
+        given-names: "Íñigo"
+      - family-names: "López-Viñas"
+        given-names: "Eduardo"
+      - family-names: "Gómez-Puertas"
+        given-names: "Paulino"
+    title: "MEPSAnd: minimum energy path surface analysis over n-dimensional surfaces"
+    journal: "Bioinformatics"
+    year: 2020
+    volume: 36
+    start: 956
+    end: 958
+    doi: "10.1093/bioinformatics/btz649"
+  - type: article
+    authors:
+      - family-names: "Marcos-Alcalde"
+        given-names: "Íñigo"
+      - family-names: "Setoain"
+        given-names: "Javier"
+      - family-names: "Mendieta-Moreno"
+        given-names: "Jesús I."
+      - family-names: "Mendieta"
+        given-names: "Jesús"
+      - family-names: "Gómez-Puertas"
+        given-names: "Paulino"
+    title: "MEPSA: minimum energy pathway analysis for energy landscapes"
+    journal: "Bioinformatics"
+    year: 2015
+    volume: 31
+    start: 3853
+    end: 3855
+    doi: "10.1093/bioinformatics/btv453"

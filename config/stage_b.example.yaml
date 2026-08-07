@@ -1,0 +1,33 @@
+# Stage B — extract CP2K structures at the FES points of interest from Stage A.
+# Regenerate: python scripts/extract_structures.py -c config/stage_b.example.yaml
+
+seed: 0
+
+saddles_csv: analysis_outputs/csv/saddles.csv
+saddle_cv_names: [Q6, coordination]   # CV column names in the saddle CSV (match Stage A cv_names)
+
+colvar:
+  path: data/raw/COLVAR
+  cv_columns: [q6, coordination]      # column names (PLUMED #! FIELDS) or 0-based integer indices
+  time_column: time                   # name/index, or null to use the row number
+  energy_column: null                 # per-frame potential energy (needed for method: min_energy)
+  walker_id: 0
+
+trajectory:
+  path: data/raw/system-pos-1.xyz       # CP2K .xyz; block = n_atoms + 2 lines
+  n_atoms: 55
+  stride: 1                           # trajectory-dump stride vs COLVAR print stride
+  frame0_offset: 0                    # COLVAR row that corresponds to trajectory block 0
+
+matching:
+  method: nearest                     # nearest | knn | min_energy
+  k: 1                                # knn: number of frames per saddle
+  sigma: null                         # per-CV scale for distance weighting, e.g. [0.02, 0.5]
+  periodicity: null                   # per-CV period for minimum-image distance
+  neighborhood: null                  # min_energy: CV-distance radius of the search ball
+  max_distance: null                  # flag matches farther than this (never dropped)
+  only_rank0: true                    # write only the best match per saddle
+
+output:
+  structures_dir: analysis_outputs/structures
+  manifest: analysis_outputs/csv/structure_manifest.csv

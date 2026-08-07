@@ -1,0 +1,18 @@
+1.3 to 1.4:
+- Following a feature request from Dr. Robin A. Corey, if an error data column (a 4th column in the input file) is provided, it will be shown in energy profiles as well as in path saving txt files.
+- Path saving txt files now indicate the index (counting from 0) of each point as it was read from the input file. Basically adding one to this index the user can obtain the line of the in input file from which each point of the resulting path/s comes.
+1.2 to 1.3:
+- Deprecation fix: As reported by Dr. Robin A. Corey, griddata, which became deprecated in matplotlib, had to replaced by scipy.interpolate.griddata.
+1.1 to 1.2:
+- Fixed well sampling for complex surfaces.
+- Well sampling now only requires origin and target definition.
+- Well sampling now only displays the wells sampled to reach the highest barrier connecting two states.
+- New global connectivity analysis mode "MINIMAL": samples connectivity between states until every state is connected to another one.
+- Bug-fix(minor): Modifying map with rectangle mode would print X and Y increments on terminal.
+- Bug-fix(minor): saving well sampling to .txt files created files with wrong extension (.tx   t instead of .txt).
+
+1.0 to 1.1:
+- Many stability fixes regarding explicit int type specification in array indexes.
+- During surface plots griddata now uses "linear" instead of "natural neighbor" interpolation, thus removing natgrid as a requirement.
+- Adding points to plots is much faster now. Points are passed all at once in a 1D array instead of performing a slow for iterations.
+- Python 2.7 no longer supported. 

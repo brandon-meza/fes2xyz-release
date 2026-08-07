@@ -1,0 +1,24 @@
+# End-to-end example (Stage A) on data/examples/. Run:
+#   python scripts/extract_saddles.py -c config/example_stage_a.yaml
+seed: 0
+fes:
+  path: data/examples/fes.dat
+  cv_names: [x, y]
+  has_error_column: false
+  energy_offset: min
+network:
+  diagonals: false
+  assume_grid: true
+  periodicity: null
+basins:
+  origin: {cv_point: [-1.0, 0.0]}
+  target: {cv_point: [1.0, 0.0]}
+paths:
+  n_alt_paths: 0
+  include_minima: true
+extras:
+  all_barriers: true
+  pois: [[0.0, 0.0]]
+output:
+  csv: analysis_outputs/csv/example_saddles.csv
+  figure: analysis_outputs/figures/example_fes.png

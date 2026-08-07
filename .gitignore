@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+__MACOSX/
+.DS_Store
+*.swp
+# Trajectory is 117 MB (> GitHub's 100 MB limit) — kept as source data, not committed here.
+Gold_55_10K_16_Walkers/Traj.xyz
+
+# Collaborator data delivery: HILLS + COLVARs are tracked in the private companion
+# (they regenerate every FES); the six trajectories total 1.1 GB, so they stay source-only.
+data/results.zip

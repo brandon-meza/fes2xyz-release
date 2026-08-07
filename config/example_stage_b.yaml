@@ -1,0 +1,27 @@
+# End-to-end example (Stage B) on data/examples/. Run:
+#   python scripts/extract_structures.py -c config/example_stage_b.yaml
+seed: 0
+saddles_csv: analysis_outputs/csv/example_saddles.csv
+saddle_cv_names: [x, y]
+colvar:
+  path: data/examples/COLVAR
+  cv_columns: [x, y]
+  time_column: time
+  energy_column: energy
+  walker_id: 0
+trajectory:
+  path: data/examples/traj.xyz
+  n_atoms: 3
+  stride: 1
+  frame0_offset: 0
+matching:
+  method: nearest
+  k: 1
+  sigma: null
+  periodicity: null
+  neighborhood: null
+  max_distance: 0.5
+  only_rank0: true
+output:
+  structures_dir: analysis_outputs/structures
+  manifest: analysis_outputs/csv/example_manifest.csv
